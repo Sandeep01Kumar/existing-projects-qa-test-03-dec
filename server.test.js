@@ -18,15 +18,25 @@ async function send(method) {
 }
 
 test('GET / responds 200 with the exact body', async () => {
-  const res = await send('GET');
-  assert.equal(res.status, 200);
-  assert.equal(await res.text(), 'Hello, World!\n');
+  try {
+    const res = await send('GET');
+    assert.equal(res.status, 200);
+    assert.equal(await res.text(), 'Hello, World!\n');
+  } catch (error) {
+    process.exitCode = 1;
+    throw error;
+  }
 });
 
 test('POST / responds identically', async () => {
-  const res = await send('POST');
-  assert.equal(res.status, 200);
-  assert.equal(await res.text(), 'Hello, World!\n');
+  try {
+    const res = await send('POST');
+    assert.equal(res.status, 200);
+    assert.equal(await res.text(), 'Hello, World!\n');
+  } catch (error) {
+    process.exitCode = 1;
+    throw error;
+  }
 });
 
 // server.js exports no handle to close, so end the process once the cases are done.
