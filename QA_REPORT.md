@@ -9,7 +9,7 @@
 
 ## Test coverage
 
-- No test file exercises the server: the only test-named files are `LoginTest.java`, whose `main` body is the bare identifier `Web`, and the zero-byte `test.txt.txt`, and no tracked file references `server.js`.
+- No test file exercises the server: the only test-named files are `LoginTest.java`, whose `main` body is the bare identifier `Web`, and the zero-byte `test.txt.txt`, and no file other than this report references `server.js`.
 - The `test` script is npm's placeholder `echo "Error: no test specified" && exit 1`, so the package runs no automated check against the server.
 - `main` in `package.json` names `index.js`, a file that does not exist.
 - No test runner, assertion or HTTP-client library, coverage tool or CI workflow exists, and the dependency tree is empty with zero dependencies and zero `node_modules` entries in the lockfile.
