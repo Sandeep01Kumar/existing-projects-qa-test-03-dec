@@ -7,8 +7,8 @@ function resolvePort(rawPort) {
     return 3000;
   }
 
-  // Digits are checked before any numeric conversion, so "3000abc" is rejected
-  // rather than silently truncated to 3000.
+  // Only a run of digits is accepted: Number() would otherwise coerce values
+  // like "1e4", "+3000", " 3000 " and "0x400" into an in-range integer.
   const candidate = /^[0-9]+$/.test(rawPort) ? Number(rawPort) : NaN;
 
   if (!Number.isInteger(candidate) || candidate < 1024 || candidate > 65535) {
